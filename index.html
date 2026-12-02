@@ -163,12 +163,15 @@
 <body>
 <div class="bg-blur" aria-hidden="true"></div>
 <div class="hero-wrap">
-  <img class="hero" src="bg-clean.webp?v=4" alt="">
+  <picture>
+    <source media="(max-width: 767px)" srcset="bg-phone.webp?v=1">
+    <img class="hero" src="bg-clean.webp?v=4" alt="">
+  </picture>
   <img class="brand" src="logos.png?v=4" alt="منصة نور - وزارة التعليم">
   <svg class="wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 24 C80 48 160 62 235 54 S360 18 400 2 L400 80 L0 80 Z" fill="#7b1e2b"/>
-    <path d="M0 50 C90 70 180 78 250 68 S370 32 400 18 L400 80 L0 80 Z" fill="#d9d6d3"/>
-    <path d="M0 55 C90 74 180 82 252 72 S372 37 400 23 L400 80 L0 80 Z" fill="#f7f7f5"/>
+    <path d="M0 18 C95 44 185 60 262 52 S372 14 400 2 L400 80 L0 80 Z" fill="#7b1e2b"/>
+    <path d="M0 44 C100 66 200 77 272 67 S376 28 400 15 L400 80 L0 80 Z" fill="#dedbd8"/>
+    <path d="M0 50 C100 72 202 83 275 73 S378 34 400 21 L400 80 L0 80 Z" fill="#f7f7f5"/>
   </svg>
 </div>
 <button class="lang" id="langBtn" type="button" aria-label="Change language">
