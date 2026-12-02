@@ -104,7 +104,6 @@
 
   <section class="result" id="result" aria-live="polite">
     <div class="name" id="rName"></div>
-    <div class="row"><div><div class="k">اسم الدخول</div><div class="v" id="rLogin"></div></div><button class="copy" data-target="rLogin">نسخ</button></div>
     <div class="row"><div><div class="k">اسم المستخدم</div><div class="v" id="rUser"></div></div><button class="copy" data-target="rUser">نسخ</button></div>
     <div class="row"><div><div class="k">كلمة المرور</div><div class="v" id="rPass"></div></div><button class="copy" data-target="rPass">نسخ</button></div>
     <div class="row" id="emailRow"><div><div class="k">البريد الإلكتروني</div><div class="v" id="rEmail"></div></div><button class="copy" data-target="rEmail">نسخ</button></div>
@@ -162,7 +161,6 @@
 
       const s = data[0];
       $('rName').textContent = s.student_name;
-      $('rLogin').textContent = s.login_name || '';
       $('rUser').textContent = s.noor_username;
       $('rPass').textContent = s.noor_password;
       $('rEmail').textContent = s.email || '';
@@ -187,7 +185,7 @@
 
   $('again').addEventListener('click', () => {
     $('result').classList.remove('show');
-    ['rName', 'rLogin', 'rUser', 'rPass', 'rEmail'].forEach(id => $(id).textContent = '');
+    ['rName', 'rUser', 'rPass', 'rEmail'].forEach(id => $(id).textContent = '');
     $('form').style.display = 'block';
     $('civil').value = '';
     $('civil').focus();
