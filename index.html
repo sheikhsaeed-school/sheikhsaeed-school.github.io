@@ -31,10 +31,14 @@
   /* نفس الصورة مموهة تعبي الفراغات حول الصورة الأصلية */
   .bg-blur {
     position: fixed; inset: 0; z-index: -2;
-    background: url('bg.webp?v=3') center / cover no-repeat;
+    background: url('bg-clean.webp?v=4') center / cover no-repeat;
     filter: blur(28px) brightness(.55); transform: scale(1.15);
   }
   /* الجوال: الصورة كاملة فوق والمربع تحتها */
+  .hero-wrap { position: relative; width: 100%; }
+  /* شعار نور والوزارة: صورة منفصلة مثبتة في أعلى اليسار */
+  .brand { position: absolute; top: 2.6vw; left: 8.3vw; width: 25.6vw; z-index: 3; pointer-events: none;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35)); }
   .hero { display: block; width: 100%; height: auto;
     -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .card {
@@ -49,8 +53,10 @@
     :root { --panel: max(40vw, 380px); }
     body { display: block; padding: 0; background: #f7f7f5; }
     .bg-blur { display: none; }
+    .hero-wrap { position: static; }
+    .brand { position: fixed; top: 28px; left: 32px; width: clamp(170px, 17vw, 270px); }
     .hero { position: fixed; top: 0; left: 0; width: calc(100vw - var(--panel)); height: 100%;
-      object-fit: cover; object-position: left center; z-index: 0;
+      object-fit: cover; object-position: 78% center; z-index: 0;
       -webkit-mask-image: none; mask-image: none; }
     .card {
       margin: 0 0 0 auto; width: var(--panel); max-width: none; min-height: 100vh;
@@ -132,7 +138,10 @@
 </head>
 <body>
 <div class="bg-blur" aria-hidden="true"></div>
-<img class="hero" src="bg.webp?v=3" alt="">
+<div class="hero-wrap">
+  <img class="hero" src="bg-clean.webp?v=4" alt="">
+  <img class="brand" src="logos.png?v=4" alt="منصة نور - وزارة التعليم">
+</div>
 <button class="lang" id="langBtn" type="button" aria-label="Change language">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
   <span id="langLabel">English</span>
