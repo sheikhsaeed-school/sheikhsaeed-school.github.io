@@ -134,6 +134,30 @@
   .lang:hover { border-color: var(--primary); color: var(--primary); }
   .lang svg { width: 16px; height: 16px; }
   html[dir="ltr"] .row .v { text-align: left; }
+  .wave { display: none; }
+  /* ===== الجوال فقط (أقل من 768px): صورة فوق بموجة عنابية واللوحة تحتها ===== */
+  @media (max-width: 767px) {
+    body { display: block; padding: 0 0 28px; background: #f7f7f5; }
+    .bg-blur { display: none; }
+    .hero-wrap { position: relative; height: 48vh; min-height: 300px; max-height: 460px; }
+    .hero { width: 100%; height: 100%; object-fit: cover; object-position: 62% center;
+      -webkit-mask-image: none; mask-image: none; }
+    .brand { top: 4.5vh; left: 50%; transform: translateX(-50%); width: 46vw; max-width: 240px; }
+    .wave { display: block; position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: calc(28% + 2px); }
+    .card {
+      width: 100%; max-width: none; margin: -5px auto 0; border-radius: 0;
+      background: #f7f7f5; box-shadow: none; padding: 0 24px;
+    }
+    .logo { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 12px; }
+    .logo svg { width: 30px; height: 30px; }
+    h1 { font-size: 1.45rem; }
+    .school { font-size: 1rem; margin-bottom: 2px; }
+    .sub { font-size: .95rem; margin-bottom: 22px; }
+    label { font-size: 1.05rem; margin-bottom: 10px; }
+    input { padding: 14px 16px; font-size: 1.2rem; border-radius: 14px; border-width: 1.5px; background: #fff; }
+    button.main { padding: 15px; font-size: 1.1rem; border-radius: 14px; margin-top: 18px; }
+    .lang { top: 12px; right: 12px; padding: 6px 12px; font-size: .8rem; }
+  }
 </style>
 </head>
 <body>
@@ -141,6 +165,11 @@
 <div class="hero-wrap">
   <img class="hero" src="bg-clean.webp?v=4" alt="">
   <img class="brand" src="logos.png?v=4" alt="منصة نور - وزارة التعليم">
+  <svg class="wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 24 C80 48 160 62 235 54 S360 18 400 2 L400 80 L0 80 Z" fill="#7b1e2b"/>
+    <path d="M0 50 C90 70 180 78 250 68 S370 32 400 18 L400 80 L0 80 Z" fill="#d9d6d3"/>
+    <path d="M0 55 C90 74 180 82 252 72 S372 37 400 23 L400 80 L0 80 Z" fill="#f7f7f5"/>
+  </svg>
 </div>
 <button class="lang" id="langBtn" type="button" aria-label="Change language">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
